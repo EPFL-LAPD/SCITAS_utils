@@ -102,6 +102,49 @@ rm "$TEMP_FILE"
 
 And make it executable with `chmod +x jupter.sh`.
 
-Then to run a job, call: `jax_jupyter.sh --time=02:00:00 --gpu=h100`.
+Then to run a job, call: `./jax_jupyter.sh --time=02:00:00 --gpu=h100`.
 
 Keep in mind that this costs per hour (roughly 0.5CHF)
+
+
+## Local helper script
+To create the tunnel from your local machine to scitas, you can use the following script.
+Create it and make it again executable and them call `./open_tunnel.sh`:
+```
+#!/bin/bash
+
+# Fetch last 10 lines from remote log file and extract the first URL
+URL=$(ssh scitas "tail -n 10 job_error.log" | grep -oP 'http://10\.\d+\.\d+\.\d+:\d+[^\s]*' | head -n 1)
+
+# Check if URL was found
+if [[ -z "$URL" ]]; then
+    echo "Error: Could not find URL in log file"
+    exit 1
+fi
+
+echo "Found URL: $URL"
+
+# Parse IP and PORT using regex
+if [[ $URL =~ http://([0-9.]+):([0-9]+)(/.*) ]]; then
+    IP="${BASH_REMATCH[1]}"
+    PORT="${BASH_REMATCH[2]}"
+    PATH_AND_TOKEN="${BASH_REMATCH[3]}"
+else
+    echo "Error: Invalid URL format"
+    exit 1
+fi
+
+# Start SSH tunnel in background
+ssh -NL "$PORT:$IP:$PORT" scitas &
+SSH_PID=$!
+
+# Wait a moment for tunnel to establish
+sleep 2
+
+# Open Firefox with localhost URL
+firefox "http://127.0.0.1:$PORT$PATH_AND_TOKEN" &
+
+# Optional: Keep script running and cleanup on exit
+trap "kill $SSH_PID 2>/dev/null" EXIT
+wait $SSH_PID
+```
