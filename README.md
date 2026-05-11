@@ -2,8 +2,10 @@
 
 First be sure to have a membership in the right scitas group: https://groups.epfl.ch
 
+Also make sure to consult the SCITAS documentation was things might change.
+
 ## Kuma GPU cluster
-Kuma has two GPUs. H100 and L40s. For Dr.TVAM the L40s are faster and cheaper:
+Kuma has two GPU types. H100 and L40s. For Dr.TVAM the L40s are faster and cheaper:
 ```
 ssh gaspar@kuma.hpc.epfl.ch 
 ```
