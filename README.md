@@ -24,6 +24,7 @@ From: nvidia/cuda:12.6.0-cudnn-devel-ubuntu22.04
     source /opt/venv/bin/activate
     pip install --upgrade pip
     pip install numpy scipy matplotlib jax jaxopt tqdm jax[cuda12_pip] jaxlib notebook
+    pip install drtvam
 
 %environment
     export VIRTUAL_ENV=/opt/venv
