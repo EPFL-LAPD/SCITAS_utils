@@ -2,6 +2,12 @@
 
 First be sure to have a membership in the right scitas group: https://groups.epfl.ch
 
+## Kuma GPU cluster
+Kuma has two GPUs. H100 and L40s. For Dr.TVAM the L40s are faster and cheaper:
+```
+ssh gaspar@kuma.hpc.epfl.ch 
+``
+
 
 ## Build a container
 Create a file `container.def`:
